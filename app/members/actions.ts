@@ -14,6 +14,8 @@ export async function addMemo(formData: FormData) {
 
 export async function deleteMemo(formData: FormData) {
   const id = Number(formData.get("id"));
+  if (!id) return;
+
   const supabase = await createClient();
   await supabase.from("memos").delete().eq("id", id);
   revalidatePath("/members");
